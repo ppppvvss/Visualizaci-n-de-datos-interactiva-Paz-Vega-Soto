@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flujos de la Plaza · Visualización interactiva</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="cover" class="screen cover active" aria-label="Portada">
+  <canvas id="coverCanvas"></canvas>
+  <div class="cover-credit">Taller de Diseño de Servicios 2026<br>Paz Vega Soto</div>
+  <div class="cover-center">
+    <h1>FLUJOS DE LA PLAZA</h1>
+    <p>¿De qué manera los puntos de llegada del transporte público condicionan los<br class="wide"> flujos y desplazamientos peatonales en Plaza Sotomayor y Plaza de Mayo?</p>
+  </div>
+  <button id="enter" class="cover-hint">presiona la barra espaciadora para continuar</button>
+</section>
+
+<section id="app" class="screen app">
+  <header class="topbar">
+    <div class="heading">
+      <h1>FLUJOS DE LA PLAZA</h1>
+      <p>¿De qué manera los puntos de llegada del transporte público condicionan los<br class="wide"> flujos y desplazamientos peatonales en Plaza Sotomayor y Plaza de Mayo?</p>
+    </div>
+    <div class="selectors">
+      <div class="select-wrap"><label for="plazaSelect">PLAZA</label><select id="plazaSelect">
+        <option value="sotomayor">PLAZA SOTOMAYOR · VALPARAÍSO</option>
+        <option value="mayo">PLAZA DE MAYO · BUENOS AIRES</option>
+      </select></div>
+      <div class="select-wrap"><label for="daySelect">JORNADA</label><select id="daySelect"></select></div>
+    </div>
+  </header>
+
+  <main id="visualArea">
+    <section id="singleView" class="single-layout">
+      <aside class="left-panel">
+        <div class="time-card">
+          <div class="panel-title">TIEMPO</div>
+          <div id="timeRows"></div>
+          <div class="play-controls">
+            <button id="playPause" aria-label="Pausar o iniciar visualización">Ⅱ PAUSAR</button>
+            <span id="stepLabel">MINUTO 1 / 10</span>
+          </div>
+        </div>
+        <div class="intensity-card">
+          <div class="panel-title">INTENSIDAD DE FLUJO</div>
+          <div class="intensity-dots"><i></i><i></i><i></i><i></i></div>
+          <div class="intensity-labels"><span>menor</span><span>mayor</span></div>
+          <div class="intensity-scale"><span>11 px · 10 personas o menos</span><span>15 px · 11 a 21</span><span>19 px · 22 a 32</span><span>22 px · 33 o más</span></div>
+        </div>
+      </aside>
+      <div class="flow-panel">
+        <div class="plaza-vertical" id="plazaVertical">PLAZA<br>SOTOMAYOR</div>
+        <svg id="flowSvg" viewBox="0 0 1000 590" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Flujos peatonales desde seis esquinas hacia el transporte"></svg>
+      </div>
+    </section>
+    <div id="missingView" class="missing-view hidden">
+      <div class="missing-mark">!</div><h2>DATOS NO DISPONIBLES</h2>
+      <p>La visualización está preparada para Plaza de Mayo, pero todavía falta incorporar su planilla de registros peatonales.</p>
+      <p class="small">No se muestran partículas ni cantidades simuladas para evitar representar información que no está en los archivos entregados.</p>
+    </div>
+  </main>
+  <footer><span>FLUJOS DE LA PLAZA · TALLER DE DISEÑO DE SERVICIOS 2026</span><span id="sourceNote">Datos: Registro peatonal Plaza Sotomayor</span></footer>
+</section>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
